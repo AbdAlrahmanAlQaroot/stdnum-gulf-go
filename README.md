@@ -6,10 +6,10 @@ Status: early (v0.1.0), the API may change.
 
 ## Installation
 
-Not tagged yet. Once published:
+Requires Go 1.22 or later.
 
 ```
-go get github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go
+go get github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go@v0.1.0
 ```
 
 ## Usage
