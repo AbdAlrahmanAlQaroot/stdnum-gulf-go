@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validate Saudi VAT, Saudi ID, UAE TRN, Emirates ID and Gulf IBAN in Go | stdnum-gulf-go</title>
+<meta name="description" content="Go port of stdnum-gulf: validate and format Saudi VAT, Saudi national ID and iqama, UAE TRN, Emirates ID and Gulf IBANs. No dependencies, Go 1.22+.">
+<link rel="canonical" href="https://abdalrahmanalqaroot.github.io/stdnum-gulf-go/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Validate Saudi VAT, Saudi ID, UAE TRN, Emirates ID and Gulf IBAN in Go | stdnum-gulf-go">
+<meta property="og:description" content="Go port of stdnum-gulf: validate and format Saudi VAT, Saudi national ID and iqama, UAE TRN, Emirates ID and Gulf IBANs. No dependencies, Go 1.22+.">
+<meta property="og:url" content="https://abdalrahmanalqaroot.github.io/stdnum-gulf-go/">
+<meta property="og:site_name" content="stdnum-gulf-go">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "name": "stdnum-gulf-go",
+ "description": "Go port of stdnum-gulf (Kotlin/JVM). Validates and formats Gulf identifiers: Saudi VAT numbers, Saudi national IDs and iqamas, UAE TRNs, Emirates IDs, and IBANs for SA, AE, KW, BH, QA, OM and JO. In the spirit of python-stdnum. No dependencies, Go 1.22+. Same rules and test vectors as the Kotlin library. Early release (v0.1.0), the API may change. Saudi VAT and UAE TRN are format and length only; the Luhn checks for Saudi ID and Emirates ID follow community implementations, not an official specification.",
+ "codeRepository": "https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go",
+ "programmingLanguage": "Go",
+ "license": "https://www.apache.org/licenses/LICENSE-2.0",
+ "url": "https://abdalrahmanalqaroot.github.io/stdnum-gulf-go/",
+ "author": {
+  "@type": "Person",
+  "name": "Abd Alrahman Qaroot"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I validate a Saudi VAT number in Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Call saudivat.IsValid(\"...\") or saudivat.Validate(\"...\") from stdnum-gulf-go. A Saudi VAT number is 15 digits, starts and ends with 3. There is no public check-digit algorithm, so the check is format and length only: a number that passes is well formed, not necessarily registered."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I validate a Saudi national ID or iqama in Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use saudiid.Validate(\"...\"). It expects 10 digits, the first digit 1 (citizen) or 2 (resident), and a Luhn check digit; saudiid.IsIqama is also available. The Luhn rule is a community convention, not an official specification, so it catches typos but does not prove the number was issued."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Gulf IBANs does the gulfiban package validate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "gulfiban checks IBANs for SA (24 characters), AE (23), KW (30), BH (22), QA (29), OM (23) and JO (30): country length, BBAN character classes and the ISO 13616 mod-97-10 checksum. gulfiban.Countries lists the supported countries. The bank code is not checked against any list."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I tell why validation failed in Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Errors wrap one of three sentinels in the root stdnum package, so use errors.Is: stdnum.ErrInvalidLength (wrong number of characters), stdnum.ErrInvalidFormat (wrong characters, prefix or country) and stdnum.ErrInvalidChecksum (well formed, but the check digit or check value does not match)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a Kotlin or Java version?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. stdnum-gulf-go is a port of stdnum-gulf, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.1.0), so the API may change."
+   }
+  }
+ ]
+}</script>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mute:#555;--code:#f2f2f2;--link:#0b5fcc;--line:#ddd}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#e8e8e8;--mute:#aaa;--code:#1e1e1e;--link:#6ea8ff;--line:#333}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1rem}
+a{color:var(--link)}
+pre,code{background:var(--code);border-radius:4px;font-family:ui-monospace,monospace}
+code{padding:.1em .3em}
+pre{padding:1rem;overflow-x:auto}
+pre code{padding:0}
+h2{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem}
+.note{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>stdnum-gulf-go</h1>
+<p>Go port of stdnum-gulf (Kotlin/JVM). Validates and formats Gulf identifiers: Saudi VAT numbers, Saudi national IDs and iqamas, UAE TRNs, Emirates IDs, and IBANs for SA, AE, KW, BH, QA, OM and JO. In the spirit of python-stdnum. No dependencies, Go 1.22+. Same rules and test vectors as the Kotlin library. Early release (v0.1.0), the API may change. Saudi VAT and UAE TRN are format and length only; the Luhn checks for Saudi ID and Emirates ID follow community implementations, not an official specification.</p>
+<h2>Install</h2>
+<pre><code>go get github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go</code></pre>
+<h2>Usage</h2>
+<pre><code>emiratesid.Format("784199012345676")        // 784-1990-1234567-6
+saudiid.Validate("١٠٠٠٠٠٠٠٠٨")              // 1000000008, nil
+gulfiban.Format("sa0380000000608010167519") // SA03 8000 0000 6080 1016 7519
+saudivat.IsValid("300000000000001")         // false</code></pre>
+<h2>FAQ</h2>
+<h3>How do I validate a Saudi VAT number in Go?</h3>
+<p>Call <code>saudivat.IsValid("...")</code> or <code>saudivat.Validate("...")</code> from stdnum-gulf-go. A Saudi VAT number is 15 digits, starts and ends with 3. There is no public check-digit algorithm, so the check is format and length only: a number that passes is well formed, not necessarily registered.</p>
+<h3>How do I validate a Saudi national ID or iqama in Go?</h3>
+<p>Use <code>saudiid.Validate("...")</code>. It expects 10 digits, the first digit 1 (citizen) or 2 (resident), and a Luhn check digit; <code>saudiid.IsIqama</code> is also available. The Luhn rule is a community convention, not an official specification, so it catches typos but does not prove the number was issued.</p>
+<h3>Which Gulf IBANs does the gulfiban package validate?</h3>
+<p><code>gulfiban</code> checks IBANs for SA (24 characters), AE (23), KW (30), BH (22), QA (29), OM (23) and JO (30): country length, BBAN character classes and the ISO 13616 mod-97-10 checksum. <code>gulfiban.Countries</code> lists the supported countries. The bank code is not checked against any list.</p>
+<h3>How do I tell why validation failed in Go?</h3>
+<p>Errors wrap one of three sentinels in the root <code>stdnum</code> package, so use <code>errors.Is</code>: <code>stdnum.ErrInvalidLength</code> (wrong number of characters), <code>stdnum.ErrInvalidFormat</code> (wrong characters, prefix or country) and <code>stdnum.ErrInvalidChecksum</code> (well formed, but the check digit or check value does not match).</p>
+<h3>Is there a Kotlin or Java version?</h3>
+<p>Yes. stdnum-gulf-go is a port of <a href="https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf">stdnum-gulf</a>, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.1.0), so the API may change.</p>
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go">GitHub repository</a></li>
+<li><a href="https://pkg.go.dev/github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go">Package page on pkg.go.dev</a></li>
+<li><a href="https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf">Kotlin/JVM original: stdnum-gulf</a></li>
+<li><a href="https://abdalrahmanalqaroot.github.io/stdnum-gulf-go/llms.txt">llms.txt</a></li>
+</ul>
+<p class="note">Apache-2.0 for the code.</p>
+</main>
+</body>
+</html>

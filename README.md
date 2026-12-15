@@ -72,6 +72,28 @@ Errors wrap one of three sentinels in the root `stdnum` package, so use `errors.
 
 No real personal data. Tests use the example IBANs from the SWIFT registry, and Saudi ID, Emirates ID, VAT and TRN numbers generated to pass the stated rules (or to fail them, for the negative cases). Each package also has a fuzz test for `Compact` and `IsValid`.
 
+## FAQ
+
+### How do I validate a Saudi VAT number in Go?
+
+Call saudivat.IsValid("...") or saudivat.Validate("...") from stdnum-gulf-go. A Saudi VAT number is 15 digits, starts and ends with 3. There is no public check-digit algorithm, so the check is format and length only: a number that passes is well formed, not necessarily registered.
+
+### How do I validate a Saudi national ID or iqama in Go?
+
+Use saudiid.Validate("..."). It expects 10 digits, the first digit 1 (citizen) or 2 (resident), and a Luhn check digit; saudiid.IsIqama is also available. The Luhn rule is a community convention, not an official specification, so it catches typos but does not prove the number was issued.
+
+### Which Gulf IBANs does the gulfiban package validate?
+
+gulfiban checks IBANs for SA (24 characters), AE (23), KW (30), BH (22), QA (29), OM (23) and JO (30): country length, BBAN character classes and the ISO 13616 mod-97-10 checksum. gulfiban.Countries lists the supported countries. The bank code is not checked against any list.
+
+### How do I tell why validation failed in Go?
+
+Errors wrap one of three sentinels in the root stdnum package, so use errors.Is: stdnum.ErrInvalidLength (wrong number of characters), stdnum.ErrInvalidFormat (wrong characters, prefix or country) and stdnum.ErrInvalidChecksum (well formed, but the check digit or check value does not match).
+
+### Is there a Kotlin or Java version?
+
+Yes. stdnum-gulf-go is a port of stdnum-gulf, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.1.0), so the API may change.
+
 ## License
 
 Apache-2.0
