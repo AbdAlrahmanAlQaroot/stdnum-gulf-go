@@ -2,14 +2,14 @@
 
 Go port of [stdnum-gulf](https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf) (Kotlin/JVM). Validates and formats Gulf identifiers: Saudi VAT numbers, Saudi national IDs and iqamas, UAE TRNs, Emirates IDs, and IBANs for SA, AE, KW, BH, QA, OM and JO. In the spirit of python-stdnum. No dependencies, Go 1.22+. Same rules and test vectors as the Kotlin library.
 
-Status: early (v0.1.0), the API may change.
+Status: early (v0.2.0), the API may change.
 
 ## Installation
 
 Requires Go 1.22 or later.
 
 ```
-go get github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go@v0.1.0
+go get github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go@v0.2.0
 ```
 
 ## Usage
@@ -92,7 +92,7 @@ Errors wrap one of three sentinels in the root stdnum package, so use errors.Is:
 
 ### Is there a Kotlin or Java version?
 
-Yes. stdnum-gulf-go is a port of stdnum-gulf, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.1.0), so the API may change.
+Yes. stdnum-gulf-go is a port of stdnum-gulf, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.2.0), so the API may change.
 
 ## License
 

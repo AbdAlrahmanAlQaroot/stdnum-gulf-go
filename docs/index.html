@@ -16,7 +16,7 @@
  "@context": "https://schema.org",
  "@type": "SoftwareSourceCode",
  "name": "stdnum-gulf-go",
- "description": "Go port of stdnum-gulf (Kotlin/JVM). Validates and formats Gulf identifiers: Saudi VAT numbers, Saudi national IDs and iqamas, UAE TRNs, Emirates IDs, and IBANs for SA, AE, KW, BH, QA, OM and JO. In the spirit of python-stdnum. No dependencies, Go 1.22+. Same rules and test vectors as the Kotlin library. Early release (v0.1.0), the API may change. Saudi VAT and UAE TRN are format and length only; the Luhn checks for Saudi ID and Emirates ID follow community implementations, not an official specification.",
+ "description": "Go port of stdnum-gulf (Kotlin/JVM). Validates and formats Gulf identifiers: Saudi VAT numbers, Saudi national IDs and iqamas, UAE TRNs, Emirates IDs, and IBANs for SA, AE, KW, BH, QA, OM and JO. In the spirit of python-stdnum. No dependencies, Go 1.22+. Same rules and test vectors as the Kotlin library. Early release (v0.2.0), the API may change. Saudi VAT and UAE TRN are format and length only; the Luhn checks for Saudi ID and Emirates ID follow community implementations, not an official specification.",
  "codeRepository": "https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go",
  "programmingLanguage": "Go",
  "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -67,7 +67,7 @@
    "name": "Is there a Kotlin or Java version?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. stdnum-gulf-go is a port of stdnum-gulf, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.1.0), so the API may change."
+    "text": "Yes. stdnum-gulf-go is a port of stdnum-gulf, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.2.0), so the API may change."
    }
   }
  ]
@@ -89,7 +89,7 @@ h2{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem}
 <body>
 <main>
 <h1>stdnum-gulf-go</h1>
-<p>Go port of stdnum-gulf (Kotlin/JVM). Validates and formats Gulf identifiers: Saudi VAT numbers, Saudi national IDs and iqamas, UAE TRNs, Emirates IDs, and IBANs for SA, AE, KW, BH, QA, OM and JO. In the spirit of python-stdnum. No dependencies, Go 1.22+. Same rules and test vectors as the Kotlin library. Early release (v0.1.0), the API may change. Saudi VAT and UAE TRN are format and length only; the Luhn checks for Saudi ID and Emirates ID follow community implementations, not an official specification.</p>
+<p>Go port of stdnum-gulf (Kotlin/JVM). Validates and formats Gulf identifiers: Saudi VAT numbers, Saudi national IDs and iqamas, UAE TRNs, Emirates IDs, and IBANs for SA, AE, KW, BH, QA, OM and JO. In the spirit of python-stdnum. No dependencies, Go 1.22+. Same rules and test vectors as the Kotlin library. Early release (v0.2.0), the API may change. Saudi VAT and UAE TRN are format and length only; the Luhn checks for Saudi ID and Emirates ID follow community implementations, not an official specification.</p>
 <h2>Install</h2>
 <pre><code>go get github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go</code></pre>
 <h2>Usage</h2>
@@ -107,7 +107,7 @@ saudivat.IsValid("300000000000001")         // false</code></pre>
 <h3>How do I tell why validation failed in Go?</h3>
 <p>Errors wrap one of three sentinels in the root <code>stdnum</code> package, so use <code>errors.Is</code>: <code>stdnum.ErrInvalidLength</code> (wrong number of characters), <code>stdnum.ErrInvalidFormat</code> (wrong characters, prefix or country) and <code>stdnum.ErrInvalidChecksum</code> (well formed, but the check digit or check value does not match).</p>
 <h3>Is there a Kotlin or Java version?</h3>
-<p>Yes. stdnum-gulf-go is a port of <a href="https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf">stdnum-gulf</a>, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.1.0), so the API may change.</p>
+<p>Yes. stdnum-gulf-go is a port of <a href="https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf">stdnum-gulf</a>, a Kotlin/JVM library with the same rules and test vectors. This Go module has no dependencies and needs Go 1.22 or newer. It is an early release (v0.2.0), so the API may change.</p>
 <h2>Links</h2>
 <ul>
 <li><a href="https://github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go">GitHub repository</a></li>
