@@ -9,7 +9,13 @@
 // no grouping.
 package uaetrn
 
-import "github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go/internal/digits"
+import (
+	"fmt"
+	"strings"
+
+	stdnum "github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go"
+	"github.com/AbdAlrahmanAlQaroot/stdnum-gulf-go/internal/digits"
+)
 
 const length = 15
 
@@ -31,6 +37,22 @@ func Validate(number string) (string, error) {
 // IsValid reports whether number passes Validate.
 func IsValid(number string) bool {
 	_, err := Validate(number)
+	return err == nil
+}
+
+func ValidateForEInvoice(number string) (string, error) {
+	c, err := Validate(number)
+	if err != nil {
+		return "", err
+	}
+	if !strings.HasPrefix(c, "1") || !strings.HasSuffix(c, "03") {
+		return "", fmt.Errorf("UAE TRN on an e-invoice must start with 1 and end with 03: %w", stdnum.ErrInvalidFormat)
+	}
+	return c, nil
+}
+
+func IsValidForEInvoice(number string) bool {
+	_, err := ValidateForEInvoice(number)
 	return err == nil
 }
 

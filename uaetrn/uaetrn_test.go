@@ -44,6 +44,35 @@ func TestInvalid(t *testing.T) {
 	}
 }
 
+func TestValidForEInvoice(t *testing.T) {
+	for _, in := range []string{"1001 2345 6700 003", "١٠٠١٢٣٤٥٦٧٠٠٠٠٣"} {
+		got, err := ValidateForEInvoice(in)
+		if err != nil || got != "100123456700003" {
+			t.Errorf("ValidateForEInvoice(%q) = %q, %v", in, got, err)
+		}
+	}
+	if !IsValidForEInvoice("135790246801003") {
+		t.Error("IsValidForEInvoice(135790246801003) = false")
+	}
+}
+
+func TestInvalidForEInvoice(t *testing.T) {
+	for _, in := range []string{"200123456700003", "100123456789012", "100123456700013"} {
+		if !IsValid(in) {
+			t.Errorf("IsValid(%q) = false", in)
+		}
+		if IsValidForEInvoice(in) {
+			t.Errorf("IsValidForEInvoice(%q) = true", in)
+		}
+		if _, err := ValidateForEInvoice(in); !errors.Is(err, stdnum.ErrInvalidFormat) {
+			t.Errorf("ValidateForEInvoice(%q) error = %v", in, err)
+		}
+	}
+	if _, err := ValidateForEInvoice("10000000000003"); !errors.Is(err, stdnum.ErrInvalidLength) {
+		t.Errorf("short number error = %v", err)
+	}
+}
+
 func TestFormatIsCompact(t *testing.T) {
 	if got := Format("1000 0000 0000 003"); got != "100000000000003" {
 		t.Errorf("Format = %q", got)
